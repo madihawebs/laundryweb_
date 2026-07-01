@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PureWave Laundry</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue-deep:  #1a4f8a;
+      --blue-mid:   #3a7bd5;
+      --blue-soft:  #6aaee8;
+      --blue-light: #d6eaff;
+      --blue-pale:  #eef6ff;
+      --white:      #ffffff;
+      --text-dark:  #1c2a3a;
+      --text-mid:   #456080;
+      --text-light: #7a9ab8;
+      --divider:    #cde0f5;
+      --green:      #2eaa6e;
+      --green-bg:   #e3f8ee;
+      --shadow-sm:  0 2px 12px rgba(30,90,180,0.08);
+      --shadow-md:  0 6px 28px rgba(30,90,180,0.13);
+      --shadow-lg:  0 12px 40px rgba(30,90,180,0.18);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(160deg,#dceeff 0%,#eaf4ff 40%,#f5faff 100%);
+      background-image: url(home.jpeg);
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: var(--text-dark);
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 999;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-sm);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 52px; height: 64px;
+      border-bottom: 1px solid var(--divider);
+    }
+    .nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+    .nav-logo-icon {
+      width:36px; height:36px;
+      background: linear-gradient(135deg,var(--blue-mid),var(--blue-soft));
+      border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:18px;
+    }
+    .nav-logo-name { font-size:1.15rem; font-weight:700; color:var(--blue-deep); letter-spacing:-0.2px; }
+    .nav-logo-name em { font-style:normal; color:var(--blue-mid); }
+    .nav-links { list-style:none; display:flex; align-items:center; gap:4px; }
+    .nav-links a {
+      text-decoration:none; color:var(--text-mid); font-size:0.88rem; font-weight:500;
+      padding:8px 15px; border-radius:8px; transition:background 0.2s,color 0.2s;
+    }
+    .nav-links a:hover { background:var(--blue-light); color:var(--blue-deep); }
+    .nav-links a.active { background:var(--blue-light); color:var(--blue-deep); font-weight:600; }
+    .nav-book {
+      background: linear-gradient(135deg,var(--blue-mid),var(--blue-deep)) !important;
+      color:var(--white) !important; border-radius:50px !important;
+      padding:9px 22px !important; font-weight:600 !important;
+      box-shadow:0 4px 14px rgba(58,123,213,0.35);
+    }
+    .nav-book:hover { transform:translateY(-1px); box-shadow:0 6px 20px rgba(58,123,213,0.45) !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 88vh; display:flex; align-items:center;
+      padding: 60px 52px; position:relative; overflow:hidden;
+      background-image: url(header.jpeg);
+      background-size:cover; background-position:center;
+    }
+    .hero::before {
+      content:''; position:absolute; inset:0;
+      background: linear-gradient(100deg,rgba(255,255,255,0.85) 0%,rgba(230,244,255,0.65) 55%,rgba(180,220,255,0.15) 100%);
+    }
+    .hero-content { position:relative; z-index:1; max-width:560px; }
+    .hero-eyebrow {
+      display:inline-block; font-size:0.72rem; font-weight:600;
+      letter-spacing:2.5px; text-transform:uppercase;
+      color:var(--blue-mid); background:var(--blue-light);
+      border:1px solid var(--divider); padding:5px 16px;
+      border-radius:50px; margin-bottom:20px;
+    }
+    .hero h1 {
+      font-size:3.2rem; font-weight:700; color:var(--blue-deep);
+      line-height:1.15; margin-bottom:16px; letter-spacing:-0.5px;
+    }
+    .hero h1 span { color:var(--blue-mid); }
+    .hero-tagline { font-size:1rem; color:var(--text-mid); margin-bottom:36px; line-height:1.65; }
+    .hero-btns { display:flex; gap:14px; flex-wrap:wrap; }
+    .btn-primary {
+      display:inline-block; padding:13px 32px;
+      background:linear-gradient(135deg,var(--blue-mid),var(--blue-deep));
+      color:var(--white); font-family:'Poppins',sans-serif;
+      font-size:0.9rem; font-weight:600; border-radius:50px;
+      text-decoration:none; box-shadow:0 4px 18px rgba(58,123,213,0.35);
+      transition:transform 0.25s,box-shadow 0.25s;
+    }
+    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(58,123,213,0.45); }
+    .btn-ghost {
+      display:inline-block; padding:13px 28px;
+      background:rgba(255,255,255,0.8); color:var(--blue-mid);
+      font-family:'Poppins',sans-serif; font-size:0.9rem; font-weight:600;
+      border-radius:50px; text-decoration:none;
+      border:1.5px solid var(--blue-light); transition:all 0.25s;
+    }
+    .btn-ghost:hover { background:var(--blue-light); border-color:var(--blue-soft); }
+
+    /* PROCESS */
+    .process-section { padding:64px 52px; }
+    .process-inner {
+      max-width:1100px; margin:0 auto;
+      display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center;
+    }
+    .process-left h2 { font-size:1.55rem; font-weight:700; color:var(--blue-deep); margin-bottom:6px; }
+    .process-left .sub { font-size:0.85rem; color:var(--text-light); margin-bottom:28px; }
+    .process-card {
+      display:flex; align-items:center; gap:16px;
+      padding:16px 20px;
+      background:rgba(255,255,255,0.75);
+      border:1.5px solid var(--blue-soft);
+      border-radius:14px; margin-bottom:12px;
+      backdrop-filter:blur(4px);
+      transition:background 0.25s,border-color 0.25s,transform 0.25s;
+    }
+    .process-card:hover { background:rgba(255,255,255,0.95); border-color:var(--blue-mid); transform:translateX(5px); }
+    .process-card img { width:36px; height:36px; object-fit:contain; flex-shrink:0; }
+    .process-card p { font-size:0.875rem; color:var(--text-mid); font-weight:500; line-height:1.4; }
+    .process-right {
+      background-image:url(serviced.jpeg);
+      background-size:cover; background-position:center;
+      border-radius:20px; min-height:420px;
+      border:1.5px solid var(--blue-soft); box-shadow:var(--shadow-md);
+    }
+
+    /* REVIEWS */
+    .reviews-section { padding:64px 52px; }
+    .reviews-inner { max-width:820px; margin:0 auto; }
+    .reviews-title { text-align:center; font-size:1.45rem; font-weight:700; color:var(--blue-deep); margin-bottom:36px; line-height:1.3; }
+    .review-card {
+      padding:20px 28px;
+      background:rgba(255,255,255,0.78);
+      border:1.5px solid var(--divider);
+      border-radius:14px;
+      display:flex; justify-content:space-between; align-items:center;
+      margin-bottom:14px; backdrop-filter:blur(4px);
+      transition:border-color 0.25s,box-shadow 0.25s;
+    }
+    .review-card:hover { border-color:var(--blue-soft); box-shadow:var(--shadow-sm); }
+    .review-text { font-size:0.88rem; color:var(--text-mid); line-height:1.5; }
+    .review-name { font-size:0.82rem; font-weight:600; color:var(--blue-deep); margin-top:5px; }
+    .review-stars { color:#f5a623; font-size:1.1rem; letter-spacing:2px; flex-shrink:0; margin-left:20px; }
+    .reviews-quote-wrap { text-align:center; margin-top:10px; }
+    .reviews-quote {
+      font-style:italic; font-size:0.85rem; color:var(--text-light);
+      padding:10px 20px; background:rgba(255,255,255,0.6);
+      border-radius:50px; display:inline-block; border:1px solid var(--divider);
+    }
+
+    /* OTHER SERVICES */
+    .other-section { padding:64px 52px; }
+    .section-head { text-align:center; margin-bottom:44px; }
+    .section-head .eyebrow {
+      font-size:0.7rem; font-weight:700; letter-spacing:2px;
+      text-transform:uppercase; color:var(--blue-soft); display:block; margin-bottom:8px;
+    }
+    .section-head h2 { font-size:1.55rem; font-weight:700; color:var(--blue-deep); margin-bottom:8px; }
+    .section-head p { font-size:0.88rem; color:var(--text-light); }
+    .accent-line { width:44px; height:3px; background:linear-gradient(90deg,var(--blue-mid),var(--blue-soft)); border-radius:4px; margin:10px auto 0; }
+    .services-grid {
+      display:grid; grid-template-columns:repeat(4,1fr);
+      gap:20px; max-width:1200px; margin:0 auto;
+    }
+    .svc-card {
+      background:rgba(255,255,255,0.78); border:1.5px solid var(--divider);
+      border-radius:16px; padding:22px 18px; text-align:center;
+      backdrop-filter:blur(4px);
+      transition:transform 0.25s,border-color 0.25s,box-shadow 0.25s;
+    }
+    .svc-card:hover { transform:translateY(-5px); border-color:var(--blue-soft); box-shadow:var(--shadow-md); }
+    .svc-card-icon {
+      width:56px; height:56px; background:var(--blue-light);
+      border-radius:14px; display:flex; align-items:center;
+      justify-content:center; margin:0 auto 14px; transition:background 0.25s;
+    }
+    .svc-card:hover .svc-card-icon { background:linear-gradient(135deg,var(--blue-mid),var(--blue-soft)); }
+    .svc-card img { width:30px; height:30px; object-fit:contain; transition:filter 0.25s; }
+    .svc-card:hover img { filter:brightness(0) invert(1); }
+    .svc-card h3 { font-size:0.88rem; font-weight:600; color:var(--blue-deep); margin-bottom:6px; line-height:1.3; }
+    .svc-card p { font-size:0.78rem; color:var(--text-mid); margin-bottom:10px; line-height:1.5; }
+    .svc-offer {
+      font-size:0.75rem; font-weight:600; color:var(--green);
+      background:var(--green-bg); border:1px solid #b2e8d0;
+      padding:4px 10px; border-radius:50px; display:inline-block; margin-bottom:6px;
+    }
+    .svc-time { font-size:0.73rem; color:var(--text-light); display:flex; align-items:center; justify-content:center; gap:4px; }
+
+    /* DELIVERY */
+    .delivery-section { padding:0 52px 48px; }
+    .delivery-banner {
+      max-width:1200px; margin:0 auto;
+      background:linear-gradient(135deg,var(--blue-deep),var(--blue-mid));
+      border-radius:20px; padding:40px 48px;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:24px; box-shadow:var(--shadow-lg);
+    }
+    .delivery-text h2 { font-size:1.35rem; font-weight:700; color:var(--white); margin-bottom:6px; }
+    .delivery-text p { font-size:0.85rem; color:rgba(255,255,255,0.78); line-height:1.5; }
+    .delivery-text .charge {
+      display:inline-block; margin-top:10px; font-size:0.82rem; font-weight:600;
+      color:var(--white); background:rgba(255,255,255,0.15);
+      padding:5px 14px; border-radius:50px; border:1px solid rgba(255,255,255,0.3);
+    }
+    .delivery-btn {
+      flex-shrink:0; display:inline-block; padding:13px 30px;
+      background:var(--white); color:var(--blue-deep);
+      font-family:'Poppins',sans-serif; font-size:0.88rem; font-weight:700;
+      border-radius:50px; text-decoration:none;
+      box-shadow:0 4px 14px rgba(0,0,0,0.15); transition:transform 0.25s,box-shadow 0.25s;
+    }
+    .delivery-btn:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,0.2); }
+    .delivery-note {
+      text-align:center; font-size:0.78rem; color:var(--text-light);
+      padding:0 52px 32px; max-width:900px; margin:0 auto;
+    }
+
+    /* FOOTER */
+    footer {
+      background:linear-gradient(135deg,var(--blue-deep),#1e3a6e);
+      color:rgba(255,255,255,0.75);
+      padding:52px 52px 32px; border-radius:28px 28px 0 0; margin-top:8px;
+    }
+    .footer-grid {
+      display:grid; grid-template-columns:1.5fr 1fr 1fr;
+      gap:48px; max-width:1100px; margin:0 auto 36px;
+    }
+    .footer-brand .logo-name {
+      font-size:1.2rem; font-weight:700; color:var(--white);
+      display:flex; align-items:center; gap:8px; margin-bottom:12px;
+    }
+    .footer-brand p { font-size:0.83rem; line-height:1.7; color:rgba(255,255,255,0.6); max-width:260px; }
+    .footer-col h4 {
+      font-size:0.78rem; font-weight:700; letter-spacing:1.5px;
+      text-transform:uppercase; color:var(--blue-soft); margin-bottom:16px;
+    }
+    .footer-col p, .footer-col a {
+      font-size:0.83rem; color:rgba(255,255,255,0.65);
+      display:block; margin-bottom:8px; text-decoration:none; transition:color 0.2s;
+    }
+    .footer-col a:hover { color:var(--white); }
+    .footer-divider { border:none; border-top:1px solid rgba(255,255,255,0.1); max-width:1100px; margin:0 auto 24px; }
+    .footer-bottom {
+      max-width:1100px; margin:0 auto;
+      display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    }
+    .footer-bottom p { font-size:0.78rem; color:rgba(255,255,255,0.4); }
+    .social-links { display:flex; gap:8px; }
+    .social-links span {
+      display:inline-flex; align-items:center; gap:5px;
+      font-size:0.78rem; color:rgba(255,255,255,0.65);
+      background:rgba(255,255,255,0.08); padding:6px 14px;
+      border-radius:50px; border:1px solid rgba(255,255,255,0.12);
+      cursor:pointer; transition:background 0.2s,color 0.2s;
+    }
+    .social-links span:hover { background:rgba(255,255,255,0.15); color:var(--white); }
+
+    /* RESPONSIVE */
+    @media (max-width:900px) {
+      nav { padding:0 24px; }
+      .nav-links { display:none; }
+      .hero { padding:48px 24px; min-height:auto; }
+      .hero h1 { font-size:2.2rem; }
+      .process-section,.reviews-section,.other-section,.delivery-section { padding:48px 24px; }
+      .process-inner { grid-template-columns:1fr; }
+      .process-right { min-height:200px; }
+      .services-grid { grid-template-columns:repeat(2,1fr); }
+      .delivery-banner { flex-direction:column; text-align:center; padding:32px 24px; }
+      footer { padding:40px 24px 24px; border-radius:20px 20px 0 0; }
+      .footer-grid { grid-template-columns:1fr; gap:28px; }
+      .footer-bottom { flex-direction:column; text-align:center; }
+    }
+    @media (max-width:500px) {
+      .hero h1 { font-size:1.8rem; }
+      .services-grid { grid-template-columns:1fr; }
+    }
+
+    /* ANIMATIONS */
+    .fade-up { opacity:0; transform:translateY(20px); animation:fadeUp 0.55s ease forwards; }
+    .fade-up:nth-child(1){animation-delay:0.05s}.fade-up:nth-child(2){animation-delay:0.12s}
+    .fade-up:nth-child(3){animation-delay:0.19s}.fade-up:nth-child(4){animation-delay:0.26s}
+    .fade-up:nth-child(5){animation-delay:0.33s}.fade-up:nth-child(6){animation-delay:0.40s}
+    .fade-up:nth-child(7){animation-delay:0.47s}.fade-up:nth-child(8){animation-delay:0.54s}
+    @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+    @media (prefers-reduced-motion:reduce) { .fade-up { animation:none; opacity:1; transform:none; } }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY NAVBAR -->
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">🫧</div>
+      <span class="nav-logo-name">Pure<em>Wave</em></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="serv.html">Services</a></li>
+      <li><a href="price.html">Pricing</a></li>
+      <li><a href="abut.html">About Us</a></li>
+      <li><a href="form.html" class="nav-book">Book Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">LOS ANGELES'S Trusted Laundry</div>
+      <h1>Welcome to<br><span>PureWave</span><br>Laundry 🫧</h1>
+      <p class="hero-tagline">We care for your clothes like you do 💙<br>Fresh, clean, and delivered to your door.</p>
+      <div class="hero-btns">
+        <a href="form.html" class="btn-primary">📅 Book a Pickup</a>
+        <a href="serv.html" class="btn-ghost">Our Services →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process-section">
+    <div class="process-inner">
+      <div class="process-left">
+        <h2>Our Process</h2>
+        <p class="sub">How we make sure your clothes come back perfect</p>
+        <div class="process-card"><img src="icon9.png" alt=""/><p>Separate Wash For Each Customer</p></div>
+        <div class="process-card"><img src="icon10.png" alt=""/><p>100% Garment Care Label Adherence</p></div>
+        <div class="process-card"><img src="icon11.png" alt=""/><p>Color Bleeding Proof Process</p></div>
+        <div class="process-card"><img src="icon12.png" alt=""/><p>Zero Shrinkage Guaranteed</p></div>
+        <div class="process-card"><img src="icon13.png" alt=""/><p>Whitex Technology For 3× Brighter Whites</p></div>
+      </div>
+      <div class="process-right"></div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews-section">
+    <div class="reviews-inner">
+      <h2 class="reviews-title">What Makes Us The Best<br>Laundry Service in Los Angeles?</h2>
+      <div class="review-card">
+        <div><div class="review-text">Separate wash, reliable service!</div><div class="review-name">— Diha</div></div>
+        <div class="review-stars">★★★★★</div>
+      </div>
+      <div class="review-card">
+        <div><div class="review-text">Clothes came fresh, app is very smooth.</div><div class="review-name">— Asher</div></div>
+        <div class="review-stars">★★★★★</div>
+      </div>
+      <div class="reviews-quote-wrap">
+        <span class="reviews-quote">"Clean clothes, clear mind, happy life."</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- OTHER SERVICES -->
+  <section class="other-section">
+    <div class="section-head">
+      <span class="eyebrow">Beyond Laundry</span>
+      <h2>Other Services</h2>
+      <p>We offer more to make your life easier</p>
+      <div class="accent-line"></div>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card fade-up"><div class="svc-card-icon"><img src="icon1.png" alt=""/></div><h3>Shoe &amp; Sneaker Cleaning</h3><p>Deep cleaning to remove dirt, stains and odor.</p><div class="svc-offer">🏷️ Flat 20% OFF first clean</div><div class="svc-time">🕐 2–3 Days</div></div>
+      <div class="svc-card fade-up"><div class="svc-card-icon"><img src="icon2.png" alt=""/></div><h3>Carpet &amp; Rug Cleaning</h3><p>Deep wash to remove dust, stains and allergens.</p><div class="svc-offer">🏷️ FREE cushion cover with carpet</div><div class="svc-time">🕐 2–3 Days</div></div>
+      <div class="svc-card fade-up"><div class="svc-card-icon"><img src="icon3.png" alt=""/></div><h3>Sofa Cleaning</h3><p>Steam cleaning for sofas and cushions.</p><div class="svc-offer">🏷️ 15% OFF combo</div><div class="svc-time">🕐 1–2 Days</div></div>
+      <div class="svc-card fade-up"><div class="svc-card-icon"><img src="icon4.png" alt=""/></div><h3>Blanket &amp; Quilt Cleaning</h3><p>Double blanket washed at 30% OFF.</p><div class="svc-offer">🏷️ ₹10 OFF per shirt</div><div class="svc-time">🕐 3–5 Days</div></div>
+      <div class="svc-card fade-up"><div class="svc-card-icon"><img src="icon5.png" alt=""/></div><h3>Bag &amp; Backpack Cleaning</h3><p>Thorough cleaning for bags and travel luggage.</p><div class="svc-offer">🏷️ 20% OFF</div><div class="svc-time">🕐 2–3 Days</div></div>
+      <div class="svc-card fade-up"><div class="svc-card-icon"><img src="icon6.png" alt=""/></div><h3>Curtain Cleaning</h3><p>Fresh and dust-free curtain cleaning.</p><div class="svc-offer">🏷️ 20% OFF on 5+ items</div><div class="svc-time">🕐 2–3 Days</div></div>
+      <div class="svc-card fade-up"><div class="svc-card-icon"><img src="icon7.png" alt=""/></div><h3>Stuffed Toys &amp; Cushion</h3><p>Safe cleaning for soft toys and cushions.</p><div class="svc-offer">🏷️ Combo discount</div><div class="svc-time">🕐 2–3 Days</div></div>
+      <div class="svc-card fade-up"><div class="svc-card-icon"><img src="icon8.png" alt=""/></div><h3>Fabric Care</h3><p>Premium care for delicate fabrics.</p><div class="svc-offer">🏷️ Free fall &amp; pico on saree</div><div class="svc-time">🕐 3–4 Days</div></div>
+    </div>
+  </section>
+
+  <!-- DELIVERY BANNER -->
+  <div class="delivery-section">
+    <div class="delivery-banner">
+      <div class="delivery-text">
+        <h2>🚚 Pickup &amp; Delivery Available</h2>
+        <p>Quick and reliable pickup and doorstep delivery — so you don't have to step out.</p>
+        <span class="charge">Delivery Charges: ₹30–₹100 (based on location)</span>
+      </div>
+      <a href="form.html" class="delivery-btn">📅 Schedule Pickup</a>
+    </div>
+  </div>
+  <p class="delivery-note">* Offers are valid for a limited time only. Delivery and pickup charges may apply based on location.</p>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-name">🫧 PureWave Laundry</div>
+        <p>Los Angeles 's trusted laundry service. We care for your clothes like you do — with expert hands and modern technology.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="serv.html">Services</a>
+        <a href="price.html">Pricing</a>
+        <a href="abut.html">About Us</a>
+        <a href="form.html">Book Now</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <p>📞 +1 (213) 555-0123</p>
+        <p>📧 pureWave@gmail.com</p>
+        <p>📍 Los Angeles, USA</p>
+        <p>🕐 9:00 AM – 8:00 PM</p>
+      </div>
+    </div>
+    <hr class="footer-divider"/>
+    <div class="footer-bottom">
+      <p>© 2025 PureWave Laundry. All rights reserved.</p>
+      <div class="social-links">
+        <span>📷 Instagram</span>
+        <span>📘 Facebook</span>
+        <span>💬 WhatsApp</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

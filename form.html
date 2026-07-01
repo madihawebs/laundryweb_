@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Book a Service – PureWave Laundry</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --blue-deep:  #1a4f8a;
+      --blue-mid:   #3a7bd5;
+      --blue-soft:  #6aaee8;
+      --blue-light: #d6eaff;
+      --blue-pale:  #eef6ff;
+      --white:      #ffffff;
+      --text-dark:  #1c2a3a;
+      --text-mid:   #456080;
+      --text-light: #7a9ab8;
+      --divider:    #cde0f5;
+      --shadow-sm:  0 2px 12px rgba(30,90,180,0.08);
+      --shadow-md:  0 8px 32px rgba(30,90,180,0.15);
+      --radius:     16px;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(160deg, #dceeff 0%, #eaf4ff 40%, #f5faff 100%);
+      background-image: url(book.jpeg);
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    /* ── FORM CARD ── */
+    .form-card {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(255,255,255,0.82);
+      border: 2px solid var(--blue-soft);
+      border-radius: 24px;
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(10px);
+      padding: 40px 44px 36px;
+    }
+
+    /* ── HEADER ── */
+    .form-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .form-header .bubble-icon {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, var(--blue-mid), var(--blue-soft));
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin: 0 auto 14px;
+      box-shadow: 0 4px 14px rgba(58,123,213,0.3);
+    }
+
+    .form-header h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--blue-deep);
+      margin-bottom: 4px;
+    }
+
+    .form-header p {
+      font-size: 0.82rem;
+      color: var(--text-light);
+    }
+
+    /* ── SECTION DIVIDER ── */
+    .field-group {
+      margin-bottom: 24px;
+    }
+
+    .group-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--blue-soft);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .group-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--divider);
+    }
+
+    /* ── FIELD WRAPPER ── */
+    .field {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .field-icon {
+      position: absolute;
+      left: 14px;
+      /* label ~22px + half input ~21px = 43px from top of .field */
+      top: 43px;
+      transform: translateY(-50%);
+      font-size: 1rem;
+      pointer-events: none;
+      line-height: 1;
+      transition: color 0.2s;
+    }
+
+    /* for textarea, icon aligns to top of textarea (label ~22px + padding ~12px) */
+    .field.textarea-field .field-icon {
+      top: 36px;
+      transform: none;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-mid);
+      margin-bottom: 5px;
+      padding-left: 2px;
+    }
+
+    /* ── INPUTS ── */
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 14px 11px 42px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.875rem;
+      color: var(--text-dark);
+      background: rgba(255,255,255,0.85);
+      border: 1.5px solid var(--divider);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: var(--text-light);
+      font-size: 0.83rem;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--blue-mid);
+      box-shadow: 0 0 0 3px rgba(58,123,213,0.12);
+      background: var(--white);
+    }
+
+    .field input:focus ~ .field-icon,
+    .field select:focus ~ .field-icon {
+      color: var(--blue-mid);
+    }
+
+    /* select arrow */
+    .select-wrap {
+      position: relative;
+    }
+
+    .select-wrap::after {
+      content: '▾';
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+      pointer-events: none;
+      font-size: 0.85rem;
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 80px;
+      padding-top: 12px;
+      line-height: 1.5;
+    }
+
+    /* two fields side by side */
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    /* ── BUTTONS ── */
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn-reset {
+      flex: 1;
+      padding: 12px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-mid);
+      background: rgba(255,255,255,0.8);
+      border: 1.5px solid var(--divider);
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-reset:hover {
+      background: var(--blue-pale);
+      border-color: var(--blue-soft);
+      color: var(--blue-mid);
+    }
+
+    .btn-book {
+      flex: 2;
+      padding: 12px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--blue-mid), var(--blue-deep));
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(58,123,213,0.35);
+      transition: all 0.25s ease;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-book:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(58,123,213,0.45);
+    }
+
+    /* ── BACK LINK ── */
+    .back-wrap {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 0.83rem;
+      font-weight: 500;
+      color: var(--blue-mid);
+      background: rgba(255,255,255,0.7);
+      border: 1.5px solid var(--divider);
+      padding: 7px 20px;
+      border-radius: 50px;
+      transition: all 0.25s ease;
+    }
+
+    .back-link:hover {
+      background: var(--blue-mid);
+      color: var(--white);
+      border-color: var(--blue-mid);
+      transform: translateX(-3px);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 520px) {
+      .form-card {
+        padding: 28px 22px 28px;
+      }
+
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+
+      .form-header h1 {
+        font-size: 1.2rem;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="form-card">
+
+    <!-- Header -->
+    <div class="form-header">
+      <div class="bubble-icon">🫧</div>
+      <h1>Book a Laundry Service</h1>
+      <p>Fill in your details and we'll handle the rest</p>
+    </div>
+
+    <form action="#" method="post" onsubmit="return false;">
+
+      <!-- Personal Info -->
+      <div class="field-group">
+        <div class="group-label">Personal Info</div>
+
+        <div class="field">
+          <label>Full Name</label>
+          <span class="field-icon">👤</span>
+          <input type="text" placeholder="Enter your full name" required/>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Mobile Number</label>
+            <span class="field-icon">📱</span>
+            <input type="tel" placeholder="+1 XXXXXXXXXX" required/>
+          </div>
+          <div class="field">
+            <label>Email Address</label>
+            <span class="field-icon">📧</span>
+            <input type="email" placeholder="you@email.com"/>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service Details -->
+      <div class="field-group">
+        <div class="group-label">Service Details</div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Pickup Date</label>
+            <span class="field-icon">📅</span>
+            <input type="date" required/>
+          </div>
+          <div class="field">
+            <label>Pickup Time</label>
+            <span class="field-icon">🕐</span>
+            <div class="select-wrap">
+              <select required>
+                <option value="" disabled selected>Select time</option>
+                <option>9:00 AM – 11:00 AM</option>
+                <option>11:00 AM – 1:00 PM</option>
+                <option>1:00 PM – 3:00 PM</option>
+                <option>3:00 PM – 5:00 PM</option>
+                <option>5:00 PM – 7:00 PM</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Select Service</label>
+          <span class="field-icon">🧺</span>
+          <div class="select-wrap">
+            <select required>
+              <option value="" disabled selected>Choose a service</option>
+              <option>Wash &amp; Fold</option>
+              <option>Dry Cleaning</option>
+              <option>Ironing</option>
+              <option>Specialized Care</option>
+              <option>Stain Removal</option>
+              <option>Delicate Washing</option>
+              <option>Household &amp; Bulky Items</option>
+              <option>Wedding / Heavy Dress Care</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Additional Info -->
+      <div class="field-group">
+        <div class="group-label">Additional Info</div>
+
+        <div class="field textarea-field">
+          <label>Pickup Address</label>
+          <span class="field-icon">📍</span>
+          <textarea placeholder="Enter your full address..." rows="2"></textarea>
+        </div>
+
+        <div class="field textarea-field">
+          <label>Special Instructions</label>
+          <span class="field-icon">📝</span>
+          <textarea placeholder="Any specific care instructions for your clothes..." rows="2"></textarea>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="btn-row">
+        <button type="reset" class="btn-reset">↺ Reset</button>
+        <button type="submit" class="btn-book">📅 Book Now</button>
+      </div>
+
+    </form>
+
+    <!-- Back -->
+    <div class="back-wrap">
+      <a href="index.html" class="back-link">← Back</a>
+    </div>
+
+  </div>
+
+</body>
+</html>

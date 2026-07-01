@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us – PureWave Laundry</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --blue-deep:  #1a4f8a;
+      --blue-mid:   #3a7bd5;
+      --blue-soft:  #6aaee8;
+      --blue-light: #d6eaff;
+      --blue-pale:  #eef6ff;
+      --white:      #ffffff;
+      --text-dark:  #1c2a3a;
+      --text-mid:   #456080;
+      --text-light: #7a9ab8;
+      --divider:    #cde0f5;
+      --green:      #2eaa6e;
+      --green-bg:   #e3f8ee;
+      --shadow-sm:  0 2px 12px rgba(30,90,180,0.08);
+      --shadow-md:  0 6px 28px rgba(30,90,180,0.13);
+      --radius:     18px;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(160deg, #dceeff 0%, #eaf4ff 40%, #f5faff 100%);
+      background-image: url(best.jpeg);
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: var(--text-dark);
+      padding: 48px 20px 64px;
+    }
+
+    /* ── SHARED GLASS CARD ── */
+    .glass {
+      background: rgba(255,255,255,0.72);
+      border: 1.5px solid var(--blue-light);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(6px);
+    }
+
+    /* ── PAGE TITLE ── */
+    .page-title {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .page-title h1 {
+      display: inline-block;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--blue-deep);
+      background: rgba(255,255,255,0.75);
+      border: 2px solid var(--blue-mid);
+      padding: 10px 40px;
+      border-radius: 50px;
+      backdrop-filter: blur(4px);
+    }
+
+    /* ── WRAPPER ── */
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* ── SECTION LABEL ── */
+    .sec-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--blue-soft);
+      margin-bottom: 8px;
+    }
+
+    .sec-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--blue-deep);
+      margin-bottom: 10px;
+    }
+
+    .sec-body {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+    }
+
+    /* ── INTRO CARD ── */
+    .intro-card {
+      padding: 32px 36px;
+      border-left: 4px solid var(--blue-mid);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .intro-card::after {
+      content: '🫧';
+      position: absolute;
+      right: 28px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 3.5rem;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    /* ── MISSION & VISION — SIDE BY SIDE ── */
+    .mv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .mv-card {
+      padding: 28px 28px;
+      border: 2px solid var(--blue-mid) !important;
+    }
+
+    .mv-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 14px;
+    }
+
+    .mv-icon.mission { background: #fff0db; }
+    .mv-icon.vision  { background: var(--green-bg); }
+
+    /* ── WHY CHOOSE US ── */
+    .why-card {
+      padding: 32px 36px;
+      border: 2px solid var(--blue-mid) !important;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .why-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--blue-pale);
+      border: 1px solid var(--divider);
+      border-radius: 12px;
+      padding: 14px 16px;
+      transition: background 0.25s, border-color 0.25s, transform 0.25s;
+    }
+
+    .why-item:hover {
+      background: var(--blue-light);
+      border-color: var(--blue-soft);
+      transform: translateY(-2px);
+    }
+
+    .why-check {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      background: var(--green-bg);
+      border: 1.5px solid #b2e8d0;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: var(--green);
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .why-text {
+      font-size: 0.84rem;
+      color: var(--text-mid);
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    /* ── OUR PROCESS — STEP TIMELINE ── */
+    .process-card {
+      padding: 32px 36px;
+      border: 2px solid var(--blue-mid) !important;
+    }
+
+    .steps {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      position: relative;
+    }
+
+    /* vertical connector line between steps */
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 19px;
+      top: 40px;
+      width: 2px;
+      height: calc(100% - 8px);
+      background: var(--blue-light);
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--blue-mid), var(--blue-soft));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--white);
+      z-index: 1;
+      box-shadow: 0 3px 10px rgba(58,123,213,0.3);
+    }
+
+    .step-content {
+      padding: 8px 0 24px;
+    }
+
+    .step-content h4 {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--blue-deep);
+      margin-bottom: 2px;
+    }
+
+    .step-content p {
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
+
+    /* ── CONTACT CARD ── */
+    .contact-card {
+      padding: 28px 36px;
+      border: 2px solid var(--blue-mid) !important;
+    }
+
+    .contact-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--blue-pale);
+      border: 1px solid var(--divider);
+      border-radius: 50px;
+      padding: 10px 20px;
+      font-size: 0.84rem;
+      color: var(--text-mid);
+      font-weight: 500;
+      transition: background 0.25s, border-color 0.25s;
+    }
+
+    .contact-item:hover {
+      background: var(--blue-light);
+      border-color: var(--blue-soft);
+    }
+
+    .contact-item .c-icon {
+      font-size: 1rem;
+    }
+
+    /* ── QUOTE ── */
+    .quote-wrap {
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    .quote {
+      display: inline-block;
+      font-size: 0.88rem;
+      font-style: italic;
+      color: var(--text-mid);
+      background: rgba(255,255,255,0.65);
+      padding: 8px 24px;
+      border-radius: 50px;
+      border: 1px solid var(--divider);
+      backdrop-filter: blur(4px);
+    }
+
+    /* ── BACK LINK ── */
+    .back-wrap {
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--blue-mid);
+      background: rgba(255,255,255,0.8);
+      border: 1.5px solid var(--blue-light);
+      padding: 9px 24px;
+      border-radius: 50px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s ease;
+    }
+
+    .back-link:hover {
+      background: var(--blue-mid);
+      color: var(--white);
+      border-color: var(--blue-mid);
+      transform: translateX(-3px);
+    }
+
+    /* ── ENTRANCE ANIMATIONS ── */
+    .anim {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.5s ease forwards;
+    }
+
+    .anim:nth-child(1) { animation-delay: 0.05s; }
+    .anim:nth-child(2) { animation-delay: 0.12s; }
+    .anim:nth-child(3) { animation-delay: 0.19s; }
+    .anim:nth-child(4) { animation-delay: 0.26s; }
+    .anim:nth-child(5) { animation-delay: 0.33s; }
+    .anim:nth-child(6) { animation-delay: 0.40s; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      body { padding: 32px 14px 48px; }
+
+      .page-title h1 { font-size: 1.2rem; padding: 9px 22px; }
+
+      .mv-grid { grid-template-columns: 1fr; }
+
+      .why-grid { grid-template-columns: 1fr; }
+
+      .intro-card,
+      .mv-card,
+      .why-card,
+      .process-card,
+      .contact-card { padding: 22px 20px; }
+
+      .contact-items { flex-direction: column; }
+
+      .contact-item { border-radius: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim { animation: none; opacity: 1; transform: none; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Title -->
+  <div class="page-title">
+    <h1>About PureWave Laundry 🫧</h1>
+  </div>
+
+  <div class="wrap">
+
+    <!-- ── INTRO ── -->
+    <div class="glass intro-card anim">
+      <div class="sec-label">Who We Are</div>
+      <div class="sec-body">
+        PureWave Laundry is a trusted and professional laundry service in Los Angeles, dedicated to providing high-quality cleaning solutions for everyday and special garments. We combine modern technology with expert care to ensure your clothes remain fresh, clean, and well-maintained. Our goal is to make laundry easy and stress-free for our customers.
+      </div>
+    </div>
+
+    <!-- ── MISSION & VISION ── -->
+    <div class="mv-grid anim">
+
+      <div class="glass mv-card">
+        <div class="mv-icon mission">🎯</div>
+        <div class="sec-label">Our Mission</div>
+        <div class="sec-body">
+          To deliver reliable, affordable, and high-quality laundry services while maintaining the highest standards of fabric care — saving your time with convenient pickup, delivery, and fast turnaround.
+        </div>
+      </div>
+
+      <div class="glass mv-card">
+        <div class="mv-icon vision">🌱</div>
+        <div class="sec-label">Our Vision</div>
+        <div class="sec-body">
+          To become the most trusted laundry service in Los Angeles by continuously improving our services, adopting advanced cleaning techniques, and ensuring complete customer satisfaction.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── WHY CHOOSE US ── -->
+    <div class="glass why-card anim">
+      <div class="sec-label">Why Choose Us</div>
+      <div class="sec-title">What Makes PureWave Different</div>
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="why-check">✔</div>
+          <div class="why-text">100% Fabric Care with advanced techniques</div>
+        </div>
+        <div class="why-item">
+          <div class="why-check">✔</div>
+          <div class="why-text">Free Pickup &amp; Delivery service</div>
+        </div>
+        <div class="why-item">
+          <div class="why-check">✔</div>
+          <div class="why-text">Affordable pricing with exciting offers</div>
+        </div>
+        <div class="why-item">
+          <div class="why-check">✔</div>
+          <div class="why-text">Quick and reliable service</div>
+        </div>
+        <div class="why-item">
+          <div class="why-check">✔</div>
+          <div class="why-text">Experienced and trained staff</div>
+        </div>
+        <div class="why-item">
+          <div class="why-check">✔</div>
+          <div class="why-text">Special care for delicate and heavy garments</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── OUR PROCESS ── -->
+    <div class="glass process-card anim">
+      <div class="sec-label">How It Works</div>
+      <div class="sec-title">Our 6-Step Process</div>
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Sorting &amp; Inspection</h4>
+            <p>Each garment is sorted by fabric type and carefully inspected for damage.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Stain Treatment</h4>
+            <p>Targeted pre-treatment applied to tough stains before washing.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Washing &amp; Processing</h4>
+            <p>Washed using the right method for each fabric type.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h4>Drying &amp; Finishing</h4>
+            <p>Carefully dried and finished to maintain shape and softness.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <h4>Quality Check</h4>
+            <p>Every item reviewed to meet our standards before packaging.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">6</div>
+          <div class="step-content">
+            <h4>Packing &amp; Delivery</h4>
+            <p>Neatly packed and delivered right to your doorstep.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── CONTACT ── -->
+    <div class="glass contact-card anim">
+      <div class="sec-label">Get In Touch</div>
+      <div class="sec-title">Contact Us</div>
+      <div class="contact-items">
+        <div class="contact-item"><span class="c-icon">📍</span> Los Angeles, USA</div>
+        <div class="contact-item"><span class="c-icon">📞</span> +1 XXXXXXXXXX</div>
+        <div class="contact-item"><span class="c-icon">📧</span> purewave@gmail.com</div>
+      </div>
+    </div>
+
+    <!-- Quote -->
+    <div class="quote-wrap anim">
+      <span class="quote">"Clean clothes, happy life ✨"</span>
+    </div>
+
+    <!-- Back -->
+    <div class="back-wrap anim">
+      <a href="index.html" class="back-link">← Back</a>
+    </div>
+
+  </div>
+
+</body>
+</html>
